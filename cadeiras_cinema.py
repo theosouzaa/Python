@@ -75,13 +75,13 @@ while True:
     elif opcao == "5":
         print("Encerrando o sistema...")
         break
+    elif opcao == "6":
+        numero_sala = input("Número da sala: ")
+        if numero_sala not in cinema.salas:
+            print(f"Sala {numero_sala} não encontrada.")
+        else:
+            sala = cinema.salas[numero_sala]
+            cadeiras_reservadas = sum(1 for reserva in sala["cadeiras"].values() if reserva is not None)
+            print(f"Número de cadeiras reservadas na Sala {numero_sala}: {cadeiras_reservadas}")
     else:
-        print("Opção inválida. Tente novamente.") 
-        elif opcao == "6":
-            numero_sala = input("Número da sala: ")
-            if numero_sala not in cinema.salas:
-                print(f"Sala {numero_sala} não encontrada.")
-            else:
-                sala = cinema.salas[numero_sala]
-                cadeiras_reservadas = sum(1 for reserva in sala["cadeiras"].values() if reserva is not None)
-                print(f"Número de cadeiras reservadas na Sala {numero_sala}: {cadeiras_reservadas}")
+        print("Opção inválida. Tente novamente.")
